@@ -2,6 +2,7 @@ package com.flutter.stripe
 
 import android.annotation.SuppressLint
 import androidx.annotation.NonNull
+import androidx.fragment.app.FragmentActivity
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReadableMap
@@ -14,7 +15,6 @@ import com.reactnativestripesdk.EmbeddedPaymentElementViewManager
 import com.reactnativestripesdk.utils.getIntOrNull
 import com.reactnativestripesdk.utils.getValOr
 import com.stripe.android.model.PaymentMethodCreateParams
-import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -328,11 +328,12 @@ If you continue to have trouble, follow this discussion to get some support http
     @SuppressLint("RestrictedApi")
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
         when {
-            binding.activity !is FlutterFragmentActivity -> {
+            binding.activity !is FragmentActivity -> {
                 initializationError =
-                    "Your Main Activity ${binding.activity.javaClass} is not a subclass FlutterFragmentActivity."
+                    "Your Main Activity ${binding.activity.javaClass} is not a subclass of FragmentActivity."
             }
             else -> {
+                initializationError = null
                 val context = ReactApplicationContext(binding, channel) { stripeSdk }
                 stripeSdk = StripeSdkModule(context)
             }
