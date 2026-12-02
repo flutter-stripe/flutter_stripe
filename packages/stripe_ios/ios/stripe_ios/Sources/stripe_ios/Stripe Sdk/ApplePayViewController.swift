@@ -17,37 +17,56 @@ extension StripeSdkImpl: PKPaymentAuthorizationViewControllerDelegate, STPAppleP
     ) {
         applePaymentMethodFlowCanBeCanceled = false
 
+        // The promise can only be resolved once. After a failure the sheet stays
+        // up and the user can authorise again; that attempt fails straight away.
+        guard let resolve = createPlatformPayPaymentMethodResolver else {
+            completion(PKPaymentAuthorizationResult(status: .failure, errors: nil))
+            return
+        }
+        createPlatformPayPaymentMethodResolver = nil
+
+        // When the token or payment method can't be created the sheet must show
+        // a failure, not a success.
+        let fail: (NSDictionary) -> Void = { errorResult in
+            resolve(errorResult)
+            completion(PKPaymentAuthorizationResult(status: .failure, errors: nil))
+        }
+        let succeed: (NSDictionary) -> Void = { promiseResult in
+            resolve(promiseResult)
+            completion(PKPaymentAuthorizationResult(status: .success, errors: nil))
+        }
+
         if platformPayUsesDeprecatedTokenFlow {
             STPAPIClient.shared.createToken(with: payment) { token, error in
                 if let error = error {
-                    self.createPlatformPayPaymentMethodResolver?(Errors.createError(ErrorType.Failed, error))
-                } else {
-                    var promiseResult = [
-                        "token": token != nil ? Mappers.mapFromToken(token: token!.splitApplePayAddressByNewline()) : [:],
+                    fail(Errors.createError(ErrorType.Failed, error))
+                } else if let token = token {
+                    var promiseResult: [String: Any] = [
+                        "token": Mappers.mapFromToken(token: token.splitApplePayAddressByNewline()),
                     ]
                     if let shippingContact = payment.shippingContact {
                         promiseResult["shippingContact"] = Mappers.mapFromShippingContact(shippingContact: shippingContact)
                     }
-
-                    self.createPlatformPayPaymentMethodResolver?(promiseResult)
+                    succeed(promiseResult as NSDictionary)
+                } else {
+                    fail(Errors.createError(ErrorType.Failed, "Apple Pay returned no token."))
                 }
-                completion(PKPaymentAuthorizationResult.init(status: .success, errors: nil))
             }
         } else {
             STPAPIClient.shared.createPaymentMethod(with: payment) { paymentMethod, error in
                 if let error = error {
-                    self.createPlatformPayPaymentMethodResolver?(Errors.createError(ErrorType.Failed, error))
-                } else {
-                    var promiseResult = [
-                        "paymentMethod": Mappers.mapFromPaymentMethod(paymentMethod?.splitApplePayAddressByNewline()) ?? [:]
+                    fail(Errors.createError(ErrorType.Failed, error))
+                } else if let paymentMethod = Mappers.mapFromPaymentMethod(paymentMethod?.splitApplePayAddressByNewline()) {
+                    var promiseResult: [String: Any] = [
+                        "paymentMethod": paymentMethod,
                     ]
                     if let shippingContact = payment.shippingContact {
                         promiseResult["shippingContact"] = Mappers.mapFromShippingContact(shippingContact: shippingContact)
                     }
-
-                    self.createPlatformPayPaymentMethodResolver?(promiseResult)
+                    succeed(promiseResult as NSDictionary)
+                } else {
+                    fail(Errors.createError(ErrorType.Failed, "Apple Pay returned no payment method."))
                 }
-                completion(PKPaymentAuthorizationResult.init(status: .success, errors: nil))
             }
         }
     }
