@@ -169,6 +169,16 @@ class StripeSdkModule(
     linkControllerManager = null
   }
 
+  /**
+   * Called by the Flutter plugin when the engine detaches from the Activity this module was
+   * created for. `initialise` registers [activityLifecycleCallbacks] on the Application, and
+   * nothing else unregisters them in the Flutter plugin, so the Application would keep this module,
+   * and through its context the destroyed Activity, alive for the life of the process.
+   */
+  fun onActivityDetached() {
+    application.unregisterActivityLifecycleCallbacks(activityLifecycleCallbacks)
+  }
+
   private fun registerStripeUIManager(uiManager: StripeUIManager) {
     uiManager.create()
     stripeUIManagers.add(uiManager)

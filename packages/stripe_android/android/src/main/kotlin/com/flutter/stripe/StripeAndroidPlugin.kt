@@ -35,7 +35,14 @@ class StripeAndroidPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     private lateinit var channel: MethodChannel
     private var initializationError: String? = null
 
-    lateinit var stripeSdk: StripeSdkModule
+    // The module holds the host Activity (through its ReactApplicationContext), so the plugin
+    // keeps it only while an Activity is attached. A Flutter engine that outlives its
+    // Activity (add-to-app, cached engine) would otherwise keep the destroyed Activity in memory.
+    private var attachedStripeSdk: StripeSdkModule? = null
+
+    val stripeSdk: StripeSdkModule
+        get() = attachedStripeSdk
+            ?: throw IllegalStateException("flutter_stripe: no Activity is attached to the Flutter engine.")
 
     private val stripeSdkCardViewManager: CardFieldViewManager by lazy {
         CardFieldViewManager()
@@ -88,7 +95,7 @@ class StripeAndroidPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     }
 
     override fun onMethodCall(call: MethodCall, result: Result) {
-        if (initializationError != null || !this::stripeSdk.isInitialized) {
+        if (initializationError != null || attachedStripeSdk == null) {
             result.error(
                 "flutter_stripe initialization failed",
                 """The plugin failed to initialize:
@@ -327,6 +334,7 @@ If you continue to have trouble, follow this discussion to get some support http
 
     @SuppressLint("RestrictedApi")
     override fun onAttachedToActivity(binding: ActivityPluginBinding) {
+        releaseStripeSdk()
         when {
             binding.activity !is FlutterFragmentActivity -> {
                 initializationError =
@@ -334,18 +342,30 @@ If you continue to have trouble, follow this discussion to get some support http
             }
             else -> {
                 val context = ReactApplicationContext(binding, channel) { stripeSdk }
-                stripeSdk = StripeSdkModule(context)
+                attachedStripeSdk = StripeSdkModule(context)
             }
         }
     }
 
+    // The old Activity is destroyed on a configuration change, so the module bound to it is
+    // released and a new one is created for the new Activity, exactly as for a full
+    // detach / attach. As before, Dart has to apply its Stripe settings again.
     override fun onDetachedFromActivityForConfigChanges() {
+        releaseStripeSdk()
     }
 
     override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
+        onAttachedToActivity(binding)
     }
 
     override fun onDetachedFromActivity() {
+        releaseStripeSdk()
+    }
+
+    /** Drops every reference this plugin keeps to the detached Activity. */
+    private fun releaseStripeSdk() {
+        attachedStripeSdk?.onActivityDetached()
+        attachedStripeSdk = null
     }
 }
 
