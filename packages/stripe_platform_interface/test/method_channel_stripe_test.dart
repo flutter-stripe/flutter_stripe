@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stripe_platform_interface/src/method_channel_stripe.dart';
 import 'package:stripe_platform_interface/stripe_platform_interface.dart';
@@ -771,6 +772,96 @@ void main() {
       test('It completes operation', () {
         expect(completer.isCompleted, true);
       });
+    });
+
+    group('Financial connections events', () {
+      const methodChannel = MethodChannel(methodChannelName, JSONMethodCodec());
+      const expectedEvent = FinancialConnectionsEvent(
+        name: FinancialConnectionsEventName.open,
+        financialConnectionsSessionId: 'fcsess_123',
+        metadata: FinancialConnectionsEventMetadata(),
+      );
+      late List<FinancialConnectionsEvent> events;
+
+      setUp(() async {
+        events = [];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(methodChannel, (call) async {
+              if (call.method == 'initialise') {
+                return null;
+              }
+              // Native emits events while the sheet is presented, before the
+              // call itself resolves.
+              await TestDefaultBinaryMessengerBinding
+                  .instance
+                  .defaultBinaryMessenger
+                  .handlePlatformMessage(
+                    methodChannelName,
+                    methodChannel.codec.encodeMethodCall(
+                      const MethodCall('onFinancialConnectionsEvent', {
+                        'name': 'open',
+                        'financialConnectionsSessionId': 'fcsess_123',
+                        'metadata': {},
+                      }),
+                    ),
+                    null,
+                  );
+              return createErrorResponse('whoops');
+            });
+        sut = MethodChannelStripe(
+          platformIsIos: false,
+          platformIsAndroid: true,
+          methodChannel: methodChannel,
+        );
+        await sut.initialise(publishableKey: 'publishableKey');
+      });
+
+      test('It forwards events emitted during collectBankAccount', () async {
+        await expectLater(
+          sut.collectBankAccount(
+            isPaymentIntent: true,
+            clientSecret: 'clientSecret',
+            params: CollectBankAccountParams(
+              paymentMethodData: const CollectBankAccountPaymentMethodData(
+                billingDetails: BillingDetails(name: 'name'),
+              ),
+              onEvent: events.add,
+            ),
+          ),
+          throwsA(const TypeMatcher<StripeException>()),
+        );
+        expect(events, [expectedEvent]);
+      });
+
+      test(
+        'It forwards events emitted during collectBankAccountToken',
+        () async {
+          await expectLater(
+            sut.collectBankAccountToken(
+              clientSecret: 'clientSecret',
+              params: CollectBankAccountTokenParams(onEvent: events.add),
+            ),
+            throwsA(const TypeMatcher<StripeException>()),
+          );
+          expect(events, [expectedEvent]);
+        },
+      );
+
+      test(
+        'It forwards events emitted during collectFinancialConnectionsAccounts',
+        () async {
+          await expectLater(
+            sut.collectFinancialConnectionsAccounts(
+              clientSecret: 'clientSecret',
+              params: CollectFinancialConnectionsAccountsParams(
+                onEvent: events.add,
+              ),
+            ),
+            throwsA(const TypeMatcher<StripeException>()),
+          );
+          expect(events, [expectedEvent]);
+        },
+      );
     });
   });
 }
