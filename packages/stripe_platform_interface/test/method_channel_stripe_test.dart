@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stripe_platform_interface/src/method_channel_stripe.dart';
 import 'package:stripe_platform_interface/stripe_platform_interface.dart';
@@ -483,6 +484,64 @@ void main() {
           expect((methods.first as Map)['id'], 'cpmt_test');
         },
       );
+    });
+
+    group('Custom payment method confirm callback', () {
+      test('It sends the result in the format native expects', () async {
+        const methodChannel = MethodChannel(
+          methodChannelName,
+          JSONMethodCodec(),
+        );
+        final calls = <MethodCall>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(methodChannel, (call) async {
+              calls.add(call);
+              return call.method == 'initPaymentSheet' ? {} : null;
+            });
+        sut = MethodChannelStripe(
+          platformIsIos: false,
+          platformIsAndroid: true,
+          methodChannel: methodChannel,
+        );
+        await sut.initialise(publishableKey: 'publishableKey');
+        await sut.initPaymentSheet(
+          SetupPaymentSheetParameters(
+            paymentIntentClientSecret: 'pi_test',
+            customPaymentMethodConfiguration: CustomPaymentMethodConfiguration(
+              customPaymentMethods: const [
+                CustomPaymentMethod(id: 'cpmt_test'),
+              ],
+              confirmCustomPaymentMethodCallback: (_, _, resultHandler) =>
+                  resultHandler(CustomPaymentMethodResultStatus.completed),
+            ),
+          ),
+        );
+
+        await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .handlePlatformMessage(
+              methodChannelName,
+              methodChannel.codec.encodeMethodCall(
+                const MethodCall(
+                  'onCustomPaymentMethodConfirmHandlerCallback',
+                  {
+                    'customPaymentMethod': {'id': 'cpmt_test'},
+                    'billingDetails': {},
+                  },
+                ),
+              ),
+              null,
+            );
+
+        expect(
+          calls.last,
+          isMethodCall(
+            'customPaymentMethodConfirmHandlerCallback',
+            arguments: {
+              'params': {'status': 'completed'},
+            },
+          ),
+        );
+      });
     });
 
     group('Reset payment sheet', () {
