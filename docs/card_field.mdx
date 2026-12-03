@@ -143,6 +143,8 @@ class _NoWebhookPaymentCardFormScreenState
 }
 ```
 
+> **Note:** On iOS the card form can't be prefilled, so `initialDetails` passed to `CardFormEditController` is ignored.
+
 Ideally you want only to display the `Pay button` when the user did input valid data.
 
 ```dart
