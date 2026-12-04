@@ -301,6 +301,27 @@ void main() {
       });
     });
 
+    group('When createTokenForCVCUpdate fails', () {
+      setUp(() {
+        sut = MethodChannelStripe(
+          platformIsIos: true,
+          platformIsAndroid: false,
+          methodChannel: MethodChannelMock(
+            channelName: methodChannelName,
+            method: 'createTokenForCVCUpdate',
+            result: createErrorResponse('whoops'),
+          ).methodChannel,
+        );
+      });
+
+      test('It returns error', () async {
+        expect(
+          () async => await sut.createTokenForCVCUpdate('cvc'),
+          throwsA(const TypeMatcher<StripeException>()),
+        );
+      });
+    });
+
     group('handleNextAction', () {
       late PaymentIntent result;
 

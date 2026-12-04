@@ -165,12 +165,16 @@ class MethodChannelStripe extends StripePlatform {
 
   @override
   Future<String> createTokenForCVCUpdate(String cvc) async {
-    final result = await _methodChannel.invokeMapMethod(
+    final result = await _methodChannel.invokeMapMethod<String, dynamic>(
       'createTokenForCVCUpdate',
       {'cvc': cvc},
     );
 
-    return result.unfoldToNonNull()['tokenId'];
+    if (result!.containsKey('error')) {
+      throw ResultParser<void>(parseJson: (json) => {}).parseError(result);
+    }
+
+    return result['tokenId'];
   }
 
   @override
