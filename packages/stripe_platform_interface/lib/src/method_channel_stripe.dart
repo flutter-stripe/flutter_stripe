@@ -99,7 +99,9 @@ class MethodChannelStripe extends StripePlatform {
         _confirmCustomPaymentMethodCallback!(method, billingDetails, (result) {
           _methodChannel.invokeMethod(
             'customPaymentMethodConfirmHandlerCallback',
-            {'result': result.name},
+            {
+              'params': {'status': result.name},
+            },
           );
         });
       } else if (call.method == 'onFinancialConnectionsEvent' &&
