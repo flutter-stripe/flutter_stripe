@@ -1,3 +1,9 @@
+## 16.0.0
+
+ - **FIX**: throw StripeException when createTokenForCVCUpdate fails (#2512).
+ - **FIX**: send custom payment method result in the format native expects (#2510).
+ - **FIX**: deliver Financial Connections events to onEvent (#2509).
+
 ## 15.0.0
 
 **Breaking changes**
