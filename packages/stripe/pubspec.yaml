@@ -24,7 +24,7 @@ dependencies:
   material_ui: ^1.6.0
   meta: ^1.8.0
   stripe_android: ^16.0.0
-  stripe_ios: ^15.0.0
+  stripe_ios: ^16.0.0
   stripe_platform_interface: ^16.0.0
 dev_dependencies:
   flutter_test:
