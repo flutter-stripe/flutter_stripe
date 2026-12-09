@@ -15,6 +15,30 @@ Packages with breaking changes:
 
 Packages with other changes:
 
+ - [`flutter_stripe` - `v16.0.0`](#flutter_stripe---v1600)
+
+---
+
+#### `flutter_stripe` - `v16.0.0`
+
+ - **FIX**: throw StripeException when createTokenForCVCUpdate fails (#2512).
+ - **FIX**: apply settings before bank account and financial connections calls (#2511).
+ - **DOCS**: say initialDetails doesn't prefill the iOS card form (#2514).
+ - **DOCS**: note that CardFormField initialDetails is ignored on iOS (#2513).
+
+
+## 2026-12-09
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
  - [`flutter_stripe_web` - `v10.0.0`](#flutter_stripe_web---v1000)
 
 ---

@@ -1,3 +1,10 @@
+## 16.0.0
+
+ - **FIX**: throw StripeException when createTokenForCVCUpdate fails (#2512).
+ - **FIX**: apply settings before bank account and financial connections calls (#2511).
+ - **DOCS**: say initialDetails doesn't prefill the iOS card form (#2514).
+ - **DOCS**: note that CardFormField initialDetails is ignored on iOS (#2513).
+
 ## 15.0.0
 
 **Breaking changes**
