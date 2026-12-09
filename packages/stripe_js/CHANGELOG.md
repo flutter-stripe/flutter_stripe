@@ -1,3 +1,6 @@
+## 10.0.0
+- Bug fixes
+
 ## 9.0.0
 
 **Breaking changes**

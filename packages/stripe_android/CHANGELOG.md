@@ -1,3 +1,15 @@
+## 16.0.0
+
+**Features**
+- #2506 Sync with Stripe React Native [0.85.1](https://github.com/stripe/stripe-react-native/releases/tag/v0.85.1) (stripe-android 23.26.0, stripe-ios 26.16.1).
+- #2506 Android: add `paymentMethodOrder` to `CustomerSheetInitParams`.
+
+**Fixes**
+- #2509 Financial Connections: `onEvent` on `collectBankAccount`, `collectBankAccountToken` and `collectFinancialConnectionsAccounts` now receives events on Android and iOS. Before, it was never called.
+- #2510 PaymentSheet: the result passed to `confirmCustomPaymentMethodCallback` now reaches the native SDK, so the sheet no longer hangs after a custom payment method is confirmed.
+- #2511 `collectBankAccount`, `verifyPaymentIntentWithMicrodeposits`, `collectBankAccountToken` and `collectFinancialConnectionsAccounts` now wait for Stripe settings to be applied, so they no longer fail with "Stripe has not been initialized" when they are the first Stripe call.
+- #2512 `createTokenForCVCUpdate` now throws a `StripeException` when token creation fails, instead of a `TypeError`.
+
 ## 15.0.0
 
 **Breaking changes**
