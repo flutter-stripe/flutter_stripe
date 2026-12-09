@@ -1,3 +1,20 @@
+## 16.0.0
+
+**Breaking changes**
+- #2506 iOS: CocoaPods is no longer supported. Stripe stopped publishing the iOS SDK to CocoaPods after 26.15.0, so the Stripe SDK is now resolved only through Swift Package Manager. Flutter 3.47 and later use Swift Package Manager by default, so only apps that turned it off are affected. See the README for how to turn it back on.
+- #2506 iOS: the minimum iOS version is 15.
+
+**Features**
+- #2506 Sync with Stripe React Native [0.85.1](https://github.com/stripe/stripe-react-native/releases/tag/v0.85.1) (stripe-android 23.26.0, stripe-ios 26.16.1).
+- #2506 Android: add `paymentMethodOrder` to `CustomerSheetInitParams`.
+
+**Fixes**
+- #2509 Financial Connections: `onEvent` on `collectBankAccount`, `collectBankAccountToken` and `collectFinancialConnectionsAccounts` now receives events on Android and iOS. Before, it was never called.
+- #2510 PaymentSheet: the result passed to `confirmCustomPaymentMethodCallback` now reaches the native SDK, so the sheet no longer hangs after a custom payment method is confirmed.
+- #2511 `collectBankAccount`, `verifyPaymentIntentWithMicrodeposits`, `collectBankAccountToken` and `collectFinancialConnectionsAccounts` now wait for Stripe settings to be applied, so they no longer fail with "Stripe has not been initialized" when they are the first Stripe call.
+- #2512 `createTokenForCVCUpdate` now throws a `StripeException` when token creation fails, instead of a `TypeError`.
+
+
 ## 15.0.0
 
 **Breaking changes**
