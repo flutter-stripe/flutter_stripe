@@ -1,3 +1,7 @@
+## 16.0.0
+
+ - **FIX**: send custom payment method result in the format native expects (#2510).
+
 ## 15.0.0
 
 **Breaking changes**
