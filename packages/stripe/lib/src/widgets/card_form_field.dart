@@ -125,7 +125,7 @@ mixin CardFormFieldContext {
 }
 
 class CardFormEditController extends ChangeNotifier {
-  /// [initialDetails] is ignored on iOS, where the card form can't be prefilled.
+  /// On iOS, [initialDetails] doesn't prefill the card form.
   CardFormEditController({CardFieldInputDetails? initialDetails})
     : _initalDetails = initialDetails,
       _details = initialDetails ?? const CardFieldInputDetails(complete: false);
