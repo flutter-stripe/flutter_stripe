@@ -522,7 +522,7 @@ class Stripe {
   ///
   /// Returns a single-use token.
   ///
-  /// Throws [StripeError] in case creating the token fails.
+  /// Throws [StripeException] in case creating the token fails.
   Future<String?> createTokenForCVCUpdate(String cvc) async {
     await _awaitForSettings();
     try {
