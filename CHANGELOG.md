@@ -15,6 +15,27 @@ Packages with breaking changes:
 
 Packages with other changes:
 
+ - [`flutter_stripe_web` - `v10.0.0`](#flutter_stripe_web---v1000)
+
+---
+
+#### `flutter_stripe_web` - `v10.0.0`
+
+ - bugfixes
+
+
+## 2026-12-09
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
  - [`stripe_js` - `v10.0.0`](#stripe_js---v1000)
  - [`flutter_stripe_web` - `v9.0.1`](#flutter_stripe_web---v901)
 
