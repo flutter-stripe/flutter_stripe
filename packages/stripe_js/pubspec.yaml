@@ -6,6 +6,8 @@ homepage: https://github.com/flutter-stripe/flutter_stripe
 environment:
   sdk: ">=3.8.1 <4.0.0"
 
+resolution: workspace
+
 dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0

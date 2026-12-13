@@ -1,3 +1,3 @@
 #!/bin/bash
 
-flutter pub global activate melos 2.9.0
+flutter pub global activate melos ^8.11.0

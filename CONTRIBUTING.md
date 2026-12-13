@@ -24,10 +24,10 @@ We welcome contributions to FlutterStripe! Here are some guidelines to help you 
 ## Developing
 ### Setup
 
-This project uses [melos](https://github.com/invertase/melos) to manage all the packages inside this repo.
+This project uses [pub workspaces](https://dart.dev/tools/pub/workspaces) and [melos](https://github.com/invertase/melos) to manage all the packages inside this repo.
 
 - Install melos: `dart pub global activate melos`
-- Setup melos in your local folder: `melos bootstrap`
+- Setup melos in your local folder: `melos bootstrap` (or run `flutter pub get` at the repo root)
 
 ### Code that should not be changed
 Our code is in sync with the [Stripe React Native SDK](https://github.com/stripe/stripe-react-native) we only maintain the Flutter bindings and the native code is a close copy of the Stripe native SDKs to ensure security and stability. Because of this we do not accept changes in the Stripe native SDK. The native sdk code is located in the `packages/stripe_android/android/src/main/kotlin/com/reactnativestripesdk` and `packages/stripe_ios/ios/stripe_ios/Sources/stripe_ios/Stripe Sdk` folders.

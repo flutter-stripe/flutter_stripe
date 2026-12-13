@@ -26,11 +26,15 @@ jobs:
       - name: 📚 Git Checkout
         uses: actions/checkout@v3
 
-      - name: 🎯 Setup Dart
-        uses: dart-lang/setup-dart@v1
+      # stripe_js is part of the pub workspace, which also contains Flutter
+      # packages, so dependencies have to be resolved with the Flutter SDK.
+      - name: 🎯 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
 
       - name: 📦 Install Dependencies
-        run: dart pub get
+        run: flutter pub get
 
       - name: "Set env keys"
         id: stripe_key
@@ -59,7 +63,7 @@ jobs:
         if: steps.stripe_key.outputs.available == 'true'
         run: |
           dart pub global activate coverage
-          dart test -j 4 --coverage=coverage --platform=chrome && dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --packages=.dart_tool/package_config.json --report-on=lib
+          dart test -j 4 --coverage=coverage --platform=chrome && dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --packages=../../.dart_tool/package_config.json --report-on=lib
 
       - name: 📊 Check Code Coverage
         if: steps.stripe_key.outputs.available == 'true'
