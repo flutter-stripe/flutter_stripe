@@ -68,12 +68,10 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: "Install Tools"
-        run: |
-          ./.github/workflows/scripts/install-tools.sh
-
-      - name: "Bootstrap Workspace"
-        run: melos bootstrap
+      - name: "Install Melos"
+        uses: bluefireteam/melos-action@v3
+        with:
+          melos-version: '8.11.0'
 
       - name: "Set env keys"
         env:
@@ -99,12 +97,10 @@ jobs:
       with:
         channel: 'stable'
 
-    - name: "Install Tools"
-      run: |
-        ./.github/workflows/scripts/install-tools.sh
-
-    - name: "Bootstrap Workspace"
-      run: melos bootstrap
+    - name: "Install Melos"
+      uses: bluefireteam/melos-action@v3
+      with:
+        melos-version: '8.11.0'
 
     - name: "Set env keys"
       env:
@@ -138,12 +134,10 @@ jobs:
       with:
         xcode-version: latest-stable
 
-    - name: "Install Tools"
-      run: |
-        ./.github/workflows/scripts/install-tools.sh
-
-    - name: "Bootstrap Workspace"
-      run: melos bootstrap
+    - name: "Install Melos"
+      uses: bluefireteam/melos-action@v3
+      with:
+        melos-version: '8.11.0'
 
     - name: "Set env keys"
       env:
@@ -215,12 +209,10 @@ jobs:
     - name: Setup Gradle
       uses: gradle/gradle-build-action@v2
 
-    - name: "Install Tools"
-      run: |
-        ./.github/workflows/scripts/install-tools.sh
-
-    - name: "Bootstrap Workspace"
-      run: melos bootstrap
+    - name: "Install Melos"
+      uses: bluefireteam/melos-action@v3
+      with:
+        melos-version: '8.11.0'
 
     - name: "Set env keys"
       env:

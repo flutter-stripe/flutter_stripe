@@ -1,8 +1,30 @@
 name: stripe_workspace
+publish_to: none
 
 environment:
-  sdk: '>=3.8.1 <4.0.0'
-  
+  sdk: ^3.9.0
+
+workspace:
+  - example
+  - packages/stripe
+  - packages/stripe_android
+  - packages/stripe_ios
+  - packages/stripe_js
+  - packages/stripe_platform_interface
+  - packages/stripe_web
+
 dev_dependencies:
-  melos: ^3.1.0
-  flutter_lints: ^5.0.0
+  melos: ^8.11.0
+  flutter_lints: ^6.0.0
+
+melos:
+  scripts:
+    analyze: melos exec -- flutter analyze
+    format: melos exec -- dart format .
+    get: melos exec -- flutter pub get
+    unittest:
+      run: melos exec -- flutter test
+      packageFilters:
+        dirExists:
+          - test
+        scope: "*interface*"

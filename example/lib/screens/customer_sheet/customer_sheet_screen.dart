@@ -24,7 +24,7 @@ class _CustomerSheetScreenState extends State<CustomerSheetScreen> {
       tags: ['Single Step'],
       children: [
         Stepper(
-          controlsBuilder: (_, __) => SizedBox(),
+          controlsBuilder: (_, _) => SizedBox(),
           currentStep: step,
           steps: [
             Step(

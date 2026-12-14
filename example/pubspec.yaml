@@ -7,12 +7,14 @@ environment:
   sdk: ">=3.8.1 <4.0.0"
   flutter: ">=3.47.0"
 
+resolution: workspace
+
 dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.6.0
-  flutter_stripe: ^15.0.0
-  flutter_stripe_web: ^9.0.0
+  flutter_stripe: ^16.0.0
+  flutter_stripe_web: ^10.0.0
   # Temporarily removed: pay_android applies the Kotlin Gradle Plugin, which is
   # incompatible with Flutter's Built-in Kotlin (AGP 9) and breaks the Android build.
   # Re-enable once pay ships a Built-in Kotlin compatible release.

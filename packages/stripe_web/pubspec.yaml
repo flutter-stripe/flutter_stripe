@@ -7,6 +7,8 @@ environment:
   sdk: ">=3.8.1 <4.0.0"
   flutter: ">=3.47.0"
 
+resolution: workspace
+
 dependencies:
   flutter:
     sdk: flutter
