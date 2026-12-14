@@ -42,7 +42,7 @@ class CardFieldViewManager :
     super.onDropViewInstance(view)
 
     val stripeSdkModule: StripeSdkModule? =
-      reactContextRef?.getNativeModule(StripeSdkModule::class.java)
+      runCatching { reactContextRef?.getNativeModule(StripeSdkModule::class.java) }.getOrNull()
     stripeSdkModule?.cardFieldView = null
     reactContextRef = null
   }

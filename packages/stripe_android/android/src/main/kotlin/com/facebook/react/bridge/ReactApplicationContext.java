@@ -15,16 +15,26 @@ import kotlin.jvm.functions.Function0;
 
 public class ReactApplicationContext extends ReactContext {
 
-    private final ActivityPluginBinding binding;
+    private ActivityPluginBinding binding;
 
     public ReactApplicationContext(ActivityPluginBinding binding, MethodChannel channel, Function0<StripeSdkModule> sdkAccessor) {
         super((FragmentActivity) binding.getActivity(), channel, sdkAccessor);
         this.binding = binding;
     }
 
+    public void updateBinding(ActivityPluginBinding binding) {
+        this.binding = binding;
+    }
+
     public void addActivityEventListener(@NotNull BaseActivityEventListener activityEventListener) {
         activityEventListener.activity = new WeakReference<>(binding.getActivity());
         binding.addActivityResultListener(activityEventListener);
+    }
+
+    @NotNull
+    @Override
+    public FragmentActivity getCurrentActivity() {
+        return getActivity();
     }
 
     public FragmentActivity getActivity() {
