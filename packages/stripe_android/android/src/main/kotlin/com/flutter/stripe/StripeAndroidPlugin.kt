@@ -40,6 +40,10 @@ class StripeAndroidPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     // Activity (add-to-app, cached engine) would otherwise keep the destroyed Activity in memory.
     private var attachedStripeSdk: StripeSdkModule? = null
 
+    // Dart applies its settings only once, so they are replayed into every module created for a
+    // new Activity.
+    private var initialiseArguments: JSONObject? = null
+
     val stripeSdk: StripeSdkModule
         get() = attachedStripeSdk
             ?: throw IllegalStateException("flutter_stripe: no Activity is attached to the Flutter engine.")
@@ -108,8 +112,10 @@ If you continue to have trouble, follow this discussion to get some support http
         }
         when (call.method) {
             "initialise" -> {
+                val arguments = call.arguments as JSONObject
+                initialiseArguments = arguments
                 stripeSdk.initialise(
-                    params = ReadableMap(call.arguments as JSONObject),
+                    params = ReadableMap(arguments),
                     promise = Promise(result),
                 )
             }
@@ -342,14 +348,18 @@ If you continue to have trouble, follow this discussion to get some support http
             }
             else -> {
                 val context = ReactApplicationContext(binding, channel) { stripeSdk }
-                attachedStripeSdk = StripeSdkModule(context)
+                val module = StripeSdkModule(context)
+                attachedStripeSdk = module
+                initialiseArguments?.let { arguments ->
+                    module.initialise(ReadableMap(arguments), Promise(DiscardingResult))
+                }
             }
         }
     }
 
     // The old Activity is destroyed on a configuration change, so the module bound to it is
     // released and a new one is created for the new Activity, exactly as for a full
-    // detach / attach. As before, Dart has to apply its Stripe settings again.
+    // detach / attach. The saved Stripe settings are replayed into the new module.
     override fun onDetachedFromActivityForConfigChanges() {
         releaseStripeSdk()
     }
@@ -367,6 +377,12 @@ If you continue to have trouble, follow this discussion to get some support http
         attachedStripeSdk?.onActivityDetached()
         attachedStripeSdk = null
     }
+}
+
+private object DiscardingResult : Result {
+    override fun success(result: Any?) = Unit
+    override fun error(errorCode: String, errorMessage: String?, errorDetails: Any?) = Unit
+    override fun notImplemented() = Unit
 }
 
 private inline fun <reified T> MethodCall.optionalArgument(key: String): T? {
