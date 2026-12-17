@@ -505,6 +505,21 @@ void main() {
           expect((methods.first as Map)['id'], 'cpmt_test');
         },
       );
+
+      test('intentConfiguration sends onBehalfOf', () async {
+        final params = await serialize(
+          const SetupPaymentSheetParameters(
+            intentConfiguration: IntentConfiguration(
+              mode: IntentMode.paymentMode(currencyCode: 'USD', amount: 1000),
+              onBehalfOf: 'acct_test',
+            ),
+          ),
+        );
+        expect(
+          params['intentConfiguration'],
+          containsPair('onBehalfOf', 'acct_test'),
+        );
+      });
     });
 
     group('Custom payment method confirm callback', () {
