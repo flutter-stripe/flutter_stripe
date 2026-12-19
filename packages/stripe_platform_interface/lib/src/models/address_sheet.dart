@@ -125,7 +125,10 @@ abstract class AddressSheetParams with _$AddressSheetParams {
     /// The title of the address sheet. Defaults to "Address"
     String? sheetTitle,
 
-    /// Android only. Google Places api key used to provide autocomplete suggestions. When null, autocomplete is disabled on Android.
+    /// Has no effect. Address autocomplete works without a Google Places API key.
+    @Deprecated(
+      'Has no effect. Address autocomplete works without a Google Places API key.',
+    )
     String? googlePlacesApiKey,
   }) = _AddressSheetParams;
 
