@@ -15,9 +15,10 @@ You need to make sure the minSdk in the build.gradle is specifified to 24 or abo
 
 ```groovy
 defaultConfig {
-        applicationId "com.your.application"
-        minSdkVersion 24
-        targetSdkVersion 31
+    applicationId "com.your.application"
+    minSdkVersion 24
+    targetSdkVersion 31
+}
 ```
 
 #### Compile against Android API level 37 or above
@@ -26,6 +27,8 @@ The Stripe Android SDK requires apps to compile against Android API level 37 or 
 ```groovy
 android {
     compileSdk 37
+    // ...
+}
 ```
 
 #### Kotlin version must be at least 2.3.21
