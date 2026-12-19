@@ -10,26 +10,34 @@ description: Answers to common problems
 Unfortunately configuring Android is a bit more work and if you do not match the following requirements. You can run into some issues.
 
 
-#### Android 5.0 (API level 21) and above
-You need to make sure the minSdk in the build.gradle is specifified to 21 or above.
+#### Android 7.0 (API level 24) and above
+You need to make sure the minSdk in the build.gradle is specifified to 24 or above.
 
 ```groovy
 defaultConfig {
         applicationId "com.your.application"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 31
 ```
 
-#### Kotlin version must be at least 1.8.0 
+#### Compile against Android API level 37 or above
+The Stripe Android SDK requires apps to compile against Android API level 37 or higher. Otherwise the build fails with an error like `Dependency 'com.stripe:stripe-android:24.3.0' requires libraries and applications that depend on it to compile against version 37 or later of the Android APIs`. Set `compileSdk` in your app's `android/app/build.gradle`:
+
+```groovy
+android {
+    compileSdk 37
+```
+
+#### Kotlin version must be at least 2.3.21
 
 Our plugin consists of Kotlin code and if you run an outdated version of Kotlin  make sure you upgrade the version in your application's build.gradle file:
 
 ```groovy
 buildscript {
-    ext.kotlin_version = '1.8.0'
+    ext.kotlin_version = '2.3.21'
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 
     dependencies {
@@ -40,9 +48,9 @@ buildscript {
 
 #### Gradle tools must be up to date
 
-Out of date Gradle dependencies can yield to weird build results and the App not to compile. Check that you are using the same version (or higher) as specifified in the example app. 
-- [Android tools](https://github.com/flutter-stripe/flutter_stripe/blob/main/example/android/build.gradle#L9) 
-- [Gradle version](https://github.com/flutter-stripe/flutter_stripe/blob/main/example/android/gradle/wrapper/gradle-wrapper.properties#L6) 
+Out of date Gradle dependencies can yield to weird build results and the App not to compile. Use Android Gradle plugin 9.1.1 or later and Gradle 9.3.1 or later, as in the example app:
+- [Android Gradle plugin](https://github.com/flutter-stripe/flutter_stripe/blob/main/example/android/settings.gradle#L37)
+- [Gradle version](https://github.com/flutter-stripe/flutter_stripe/blob/main/example/android/gradle/wrapper/gradle-wrapper.properties#L4)
 
 #### Use FlutterFragmentActivity instead of `FluterActivity` as MainActivity
 
