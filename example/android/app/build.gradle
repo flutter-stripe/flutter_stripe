@@ -27,7 +27,7 @@ if (flutterVersionName == null) {
 
 android {
     namespace 'com.flutter.stripe.example'
-    compileSdk 36
+    compileSdk 37
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

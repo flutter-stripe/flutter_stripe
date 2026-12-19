@@ -56,9 +56,6 @@ public class AddressSheetViewManagerDelegate<T extends View, U extends BaseViewM
       case "sheetTitle":
         mViewManager.setSheetTitle(view, value == null ? null : (String) value);
         break;
-      case "googlePlacesApiKey":
-        mViewManager.setGooglePlacesApiKey(view, value == null ? null : (String) value);
-        break;
       default:
         super.setProperty(view, propName, value);
     }

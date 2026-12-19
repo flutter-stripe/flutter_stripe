@@ -60,7 +60,6 @@ class AddressLauncherFragment : StripeFragment() {
     allowedCountries: Set<String>,
     buttonTitle: String?,
     title: String?,
-    googlePlacesApiKey: String?,
     autocompleteCountries: Set<String>,
     additionalFields: AddressLauncher.AdditionalFieldsConfiguration?,
     callback: ((error: WritableMap?, address: AddressDetails?) -> Unit),
@@ -73,7 +72,6 @@ class AddressLauncherFragment : StripeFragment() {
         buttonTitle = buttonTitle,
         additionalFields = additionalFields,
         title = title,
-        googlePlacesApiKey = googlePlacesApiKey,
         autocompleteCountries = autocompleteCountries,
       )
     this.callback = callback
