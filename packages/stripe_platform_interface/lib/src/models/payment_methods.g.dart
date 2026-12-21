@@ -61,7 +61,7 @@ _BillingDetails _$BillingDetailsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$BillingDetailsToJson(_BillingDetails instance) =>
     <String, dynamic>{
       'email': instance.email,
-      'address': instance.address,
+      'address': instance.address?.toJson(),
       'phone': instance.phone,
       'name': instance.name,
     };

@@ -59,7 +59,7 @@ abstract class PaymentMethod with _$PaymentMethod {
 /// Billing information associated with the payment method.
 @freezed
 abstract class BillingDetails with _$BillingDetails {
-  @JsonSerializable()
+  @JsonSerializable(explicitToJson: true)
   const factory BillingDetails({
     /// Email address.
     String? email,

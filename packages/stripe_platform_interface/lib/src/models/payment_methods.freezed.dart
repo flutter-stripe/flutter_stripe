@@ -732,7 +732,7 @@ return $default(_that.email,_that.address,_that.phone,_that.name);case _:
 
 /// @nodoc
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class _BillingDetails implements BillingDetails {
   const _BillingDetails({this.email, this.address, this.phone, this.name});
   factory _BillingDetails.fromJson(Map<String, dynamic> json) => _$BillingDetailsFromJson(json);
