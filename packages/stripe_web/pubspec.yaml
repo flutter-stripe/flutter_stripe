@@ -1,6 +1,6 @@
 name: flutter_stripe_web
 description: Stripe sdk bindings for the Flutter web platform. This package contains the implementation of the platform interface for web.
-version: 10.0.0
+version: 11.0.0
 homepage: https://github.com/flutter-stripe/flutter_stripe
 
 environment:
@@ -16,8 +16,8 @@ dependencies:
   flutter_web_plugins:
     sdk: flutter
   freezed_annotation: ^3.1.0
-  stripe_platform_interface: ^16.0.0
-  stripe_js: ^10.0.0
+  stripe_platform_interface: ^17.0.0
+  stripe_js: ^11.0.0
   web: ^1.0.0
 
 dev_dependencies:

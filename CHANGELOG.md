@@ -3,6 +3,141 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`flutter_stripe` - `v17.0.0`](#flutter_stripe---v1700)
+
+---
+
+#### `flutter_stripe` - `v17.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`stripe_ios` - `v17.0.0`](#stripe_ios---v1700)
+
+---
+
+#### `stripe_ios` - `v17.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`stripe_android` - `v17.0.0`](#stripe_android---v1700)
+
+---
+
+#### `stripe_android` - `v17.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`flutter_stripe_web` - `v11.0.0`](#flutter_stripe_web---v1100)
+
+---
+
+#### `flutter_stripe_web` - `v11.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`stripe_js` - `v11.0.0`](#stripe_js---v1100)
+
+---
+
+#### `stripe_js` - `v11.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`stripe_js` - `v10.0.0`](#stripe_js---v1000)
+
+---
+
+#### `stripe_js` - `v10.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`stripe_platform_interface` - `v17.0.0`](#stripe_platform_interface---v1700)
+
+---
+
+#### `stripe_platform_interface` - `v17.0.0`
+
+ - **FEAT**: add onBehalfOf to IntentConfiguration (#2523).
+
+
 ## 2026-12-09
 
 ### Changes

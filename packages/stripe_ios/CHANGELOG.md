@@ -8,6 +8,7 @@
 
 **Fixes**
 - #2524 iOS: a default billing address is no longer dropped entirely when any of its fields is null. Partial addresses are now passed through, matching Android.
+- #2521 add `onBehalfOf` to `IntentConfiguration`.
 
 ## 16.0.0
 

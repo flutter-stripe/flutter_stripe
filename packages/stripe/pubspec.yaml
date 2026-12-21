@@ -1,6 +1,6 @@
 name: flutter_stripe
 description: Flutter library for Stripe. Supports PaymentSheets, Apple & Google Pay, SCA, PSD2 and much more.
-version: 16.0.0
+version: 17.0.0
 homepage: https://github.com/flutter-stripe/flutter_stripe
 repository: https://github.com/flutter-stripe/flutter_stripe
 
@@ -25,9 +25,9 @@ dependencies:
     sdk: flutter
   material_ui: ^1.6.0
   meta: ^1.8.0
-  stripe_android: ^16.0.0
-  stripe_ios: ^16.0.0
-  stripe_platform_interface: ^16.0.0
+  stripe_android: ^17.0.0
+  stripe_ios: ^17.0.0
+  stripe_platform_interface: ^17.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

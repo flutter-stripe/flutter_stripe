@@ -8,6 +8,9 @@
 **Features**
 - #2524 Upgrade stripe-android from 23.26.0 to [24.3.0](https://github.com/stripe/stripe-android/releases/tag/24.3.0).
 
+**Fixes **
+- #2521 add `onBehalfOf` to `IntentConfiguration`.
+
 ## 16.0.0
 
 **Features**
