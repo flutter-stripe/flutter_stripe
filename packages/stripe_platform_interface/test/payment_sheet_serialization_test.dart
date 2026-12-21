@@ -1,4 +1,4 @@
-import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stripe_platform_interface/stripe_platform_interface.dart';
 
@@ -25,4 +25,41 @@ void main() {
       'disclosure': {'color': '#FFFF0000'},
     });
   });
+
+  test(
+    'defaultBillingDetails address can be encoded by StandardMessageCodec',
+    () {
+      const config = SetupPaymentSheetParameters(
+        merchantDisplayName: 'Test',
+        billingDetails: BillingDetails(
+          address: Address(
+            city: null,
+            country: 'US',
+            line1: null,
+            line2: null,
+            postalCode: '60640',
+            state: null,
+          ),
+        ),
+      );
+
+      final json = config.toJson();
+      expect((json['defaultBillingDetails'] as Map)['address'], {
+        'city': null,
+        'country': 'US',
+        'line1': null,
+        'line2': null,
+        'postalCode': '60640',
+        'state': null,
+      });
+
+      // EmbeddedPaymentElement passes its configuration as platform view
+      // creationParams, which use StandardMessageCodec.
+      expect(
+        () =>
+            const StandardMessageCodec().encodeMessage({'configuration': json}),
+        returnsNormally,
+      );
+    },
+  );
 }

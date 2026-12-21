@@ -6,7 +6,7 @@ buildscript {
     // under Built-in Kotlin that is the version AGP resolves for KGP, and the
     // Compose compiler plugin has to match the Kotlin compiler it runs in.
     ext.kotlin_version = '2.4.10'
-    ext.stripe_version = '23.26.0'
+    ext.stripe_version = '24.3.0'
 
     repositories {
         google()
@@ -14,7 +14,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:9.0.1'
+        classpath 'com.android.tools.build:gradle:9.1.1'
         // KGP is only *applied* on AGP < 9 (see below), but it must stay on the
         // classpath there. The Compose compiler plugin is applied on every AGP
         // version: Built-in Kotlin compiles Compose but does not supply the plugin.
@@ -53,7 +53,7 @@ if (agpMajor < 9) {
 
 android {
     namespace 'com.flutter.stripe'
-    compileSdk 36
+    compileSdk 37
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -75,7 +75,7 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 21
+        minSdkVersion 24
         consumerProguardFiles 'proguard-rules.txt'
         buildConfigField "String", "STRIPE_ANDROID_SDK_VERSION", "\"$stripe_version\""
         buildConfigField "Boolean", "IS_NEW_ARCHITECTURE_ENABLED", "false"

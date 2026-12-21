@@ -13,11 +13,11 @@ import com.facebook.react.bridge.WritableMap
 import com.reactnativestripesdk.EventEmitterCompat
 import com.stripe.android.checkout.CheckoutElementsController
 import com.stripe.android.checkout.CheckoutElementsPresenter
+import com.stripe.android.checkout.CheckoutSessionPreview
 import com.stripe.android.elements.CurrencySelectorElement
 import com.stripe.android.elements.ExpressCheckoutElement
 import com.stripe.android.elements.PaymentElement
 import com.stripe.android.elements.ShippingAddressElement
-import com.stripe.android.paymentelement.CheckoutSessionPreview
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -141,7 +141,7 @@ internal class NativeCheckoutControllerInstance(
       getPresenter(activity).confirm()
       val confirmationResult = result.await()
       if (!destroyed) publishCurrentState()
-      return CheckoutSessionSerializer.serialize(confirmationResult, controller.session.value?.status)
+      return CheckoutSessionSerializer.serialize(confirmationResult)
     } finally {
       confirmation = null
       context.removeLifecycleEventListener(confirmationHostListener)
@@ -193,15 +193,20 @@ internal class NativeCheckoutControllerInstance(
     }
   }
 
-  private fun sessionStates() =
+  private fun nullableSessionStates() =
     controller.session.combine(controller.isUpdating) { session, _ -> session }
       .mapLatest { session ->
         session?.let { CheckoutSessionSerializer.serialize(it, context.checkoutIconContext()) }
-      }.filterNotNull()
+      }
 
-  /** Publishes the current native snapshot before its status or operation result reaches JS. */
+  private fun sessionStates() = nullableSessionStates().filterNotNull()
+
+  /**
+   * Publishes the current native snapshot before its status or operation result reaches JS.
+   * Native Checkout clears its session after a completed result, so there may be nothing to publish.
+   */
   suspend fun publishCurrentState() {
-    publish(sessionStates().first())
+    nullableSessionStates().first()?.let(::publish)
   }
 
   private fun publish(session: WritableMap) {

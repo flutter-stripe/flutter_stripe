@@ -3,8 +3,8 @@ package com.reactnativestripesdk.checkout
 import android.annotation.SuppressLint
 import com.facebook.react.bridge.ReadableMap
 import com.reactnativestripesdk.utils.getStringList
+import com.stripe.android.checkout.CheckoutSessionPreview
 import com.stripe.android.elements.ExpressCheckoutElement
-import com.stripe.android.paymentelement.CheckoutSessionPreview
 import com.stripe.android.elements.ExpressCheckoutElement.Configuration.GooglePayConfiguration as ExpressGooglePay
 import com.stripe.android.elements.ExpressCheckoutElement.Configuration.LinkConfiguration as ExpressLink
 

@@ -603,8 +603,8 @@ mixin _$AddressSheetParams {
  List<String>? get allowedCountries;/// A list of two-letter country codes representing countries that support address autocomplete. Defaults to a list of countries that Stripe has audited to ensure a good autocomplete experience.
  List<String>? get autocompleteCountries;/// The title of the primary button displayed at the bottom of the screen. Defaults to "Save Address"
  String? get primaryButtonTitle;/// The title of the address sheet. Defaults to "Address"
- String? get sheetTitle;/// Android only. Google Places api key used to provide autocomplete suggestions. When null, autocomplete is disabled on Android.
- String? get googlePlacesApiKey;
+ String? get sheetTitle;/// Has no effect. Address autocomplete works without a Google Places API key.
+@Deprecated('Has no effect. Address autocomplete works without a Google Places API key.') String? get googlePlacesApiKey;
 /// Create a copy of AddressSheetParams
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -642,7 +642,7 @@ abstract mixin class $AddressSheetParamsCopyWith<$Res>  {
   factory $AddressSheetParamsCopyWith(AddressSheetParams value, $Res Function(AddressSheetParams) _then) = _$AddressSheetParamsCopyWithImpl;
 @useResult
 $Res call({
- bool visible, AddressSheetPresentationStyle? presentationStyle, AddressSheetAnimationStyle? animationStyle, PaymentSheetAppearance? appearance, AddressDetails? defaultValues, AddressSheetAdditionalFields? additionalFields, List<String>? allowedCountries, List<String>? autocompleteCountries, String? primaryButtonTitle, String? sheetTitle, String? googlePlacesApiKey
+ bool visible, AddressSheetPresentationStyle? presentationStyle, AddressSheetAnimationStyle? animationStyle, PaymentSheetAppearance? appearance, AddressDetails? defaultValues, AddressSheetAdditionalFields? additionalFields, List<String>? allowedCountries, List<String>? autocompleteCountries, String? primaryButtonTitle, String? sheetTitle,@Deprecated('Has no effect. Address autocomplete works without a Google Places API key.') String? googlePlacesApiKey
 });
 
 
@@ -793,7 +793,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool visible,  AddressSheetPresentationStyle? presentationStyle,  AddressSheetAnimationStyle? animationStyle,  PaymentSheetAppearance? appearance,  AddressDetails? defaultValues,  AddressSheetAdditionalFields? additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries,  String? primaryButtonTitle,  String? sheetTitle,  String? googlePlacesApiKey)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool visible,  AddressSheetPresentationStyle? presentationStyle,  AddressSheetAnimationStyle? animationStyle,  PaymentSheetAppearance? appearance,  AddressDetails? defaultValues,  AddressSheetAdditionalFields? additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries,  String? primaryButtonTitle,  String? sheetTitle, @Deprecated('Has no effect. Address autocomplete works without a Google Places API key.')  String? googlePlacesApiKey)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AddressSheetParams() when $default != null:
 return $default(_that.visible,_that.presentationStyle,_that.animationStyle,_that.appearance,_that.defaultValues,_that.additionalFields,_that.allowedCountries,_that.autocompleteCountries,_that.primaryButtonTitle,_that.sheetTitle,_that.googlePlacesApiKey);case _:
@@ -814,7 +814,7 @@ return $default(_that.visible,_that.presentationStyle,_that.animationStyle,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool visible,  AddressSheetPresentationStyle? presentationStyle,  AddressSheetAnimationStyle? animationStyle,  PaymentSheetAppearance? appearance,  AddressDetails? defaultValues,  AddressSheetAdditionalFields? additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries,  String? primaryButtonTitle,  String? sheetTitle,  String? googlePlacesApiKey)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool visible,  AddressSheetPresentationStyle? presentationStyle,  AddressSheetAnimationStyle? animationStyle,  PaymentSheetAppearance? appearance,  AddressDetails? defaultValues,  AddressSheetAdditionalFields? additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries,  String? primaryButtonTitle,  String? sheetTitle, @Deprecated('Has no effect. Address autocomplete works without a Google Places API key.')  String? googlePlacesApiKey)  $default,) {final _that = this;
 switch (_that) {
 case _AddressSheetParams():
 return $default(_that.visible,_that.presentationStyle,_that.animationStyle,_that.appearance,_that.defaultValues,_that.additionalFields,_that.allowedCountries,_that.autocompleteCountries,_that.primaryButtonTitle,_that.sheetTitle,_that.googlePlacesApiKey);case _:
@@ -834,7 +834,7 @@ return $default(_that.visible,_that.presentationStyle,_that.animationStyle,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool visible,  AddressSheetPresentationStyle? presentationStyle,  AddressSheetAnimationStyle? animationStyle,  PaymentSheetAppearance? appearance,  AddressDetails? defaultValues,  AddressSheetAdditionalFields? additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries,  String? primaryButtonTitle,  String? sheetTitle,  String? googlePlacesApiKey)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool visible,  AddressSheetPresentationStyle? presentationStyle,  AddressSheetAnimationStyle? animationStyle,  PaymentSheetAppearance? appearance,  AddressDetails? defaultValues,  AddressSheetAdditionalFields? additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries,  String? primaryButtonTitle,  String? sheetTitle, @Deprecated('Has no effect. Address autocomplete works without a Google Places API key.')  String? googlePlacesApiKey)?  $default,) {final _that = this;
 switch (_that) {
 case _AddressSheetParams() when $default != null:
 return $default(_that.visible,_that.presentationStyle,_that.animationStyle,_that.appearance,_that.defaultValues,_that.additionalFields,_that.allowedCountries,_that.autocompleteCountries,_that.primaryButtonTitle,_that.sheetTitle,_that.googlePlacesApiKey);case _:
@@ -849,7 +849,7 @@ return $default(_that.visible,_that.presentationStyle,_that.animationStyle,_that
 
 @JsonSerializable(explicitToJson: true)
 class _AddressSheetParams implements AddressSheetParams {
-  const _AddressSheetParams({this.visible = true, this.presentationStyle, this.animationStyle, this.appearance, this.defaultValues, this.additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries, this.primaryButtonTitle, this.sheetTitle, this.googlePlacesApiKey}): _allowedCountries = allowedCountries,_autocompleteCountries = autocompleteCountries;
+  const _AddressSheetParams({this.visible = true, this.presentationStyle, this.animationStyle, this.appearance, this.defaultValues, this.additionalFields,  List<String>? allowedCountries,  List<String>? autocompleteCountries, this.primaryButtonTitle, this.sheetTitle, @Deprecated('Has no effect. Address autocomplete works without a Google Places API key.') this.googlePlacesApiKey}): _allowedCountries = allowedCountries,_autocompleteCountries = autocompleteCountries;
   factory _AddressSheetParams.fromJson(Map<String, dynamic> json) => _$AddressSheetParamsFromJson(json);
 
 /// Whether the address sheet is visible
@@ -890,8 +890,8 @@ class _AddressSheetParams implements AddressSheetParams {
 @override final  String? primaryButtonTitle;
 /// The title of the address sheet. Defaults to "Address"
 @override final  String? sheetTitle;
-/// Android only. Google Places api key used to provide autocomplete suggestions. When null, autocomplete is disabled on Android.
-@override final  String? googlePlacesApiKey;
+/// Has no effect. Address autocomplete works without a Google Places API key.
+@override@Deprecated('Has no effect. Address autocomplete works without a Google Places API key.') final  String? googlePlacesApiKey;
 
 /// Create a copy of AddressSheetParams
 /// with the given fields replaced by the non-null parameter values.
@@ -928,7 +928,7 @@ abstract mixin class _$AddressSheetParamsCopyWith<$Res> implements $AddressSheet
   factory _$AddressSheetParamsCopyWith(_AddressSheetParams value, $Res Function(_AddressSheetParams) _then) = __$AddressSheetParamsCopyWithImpl;
 @override @useResult
 $Res call({
- bool visible, AddressSheetPresentationStyle? presentationStyle, AddressSheetAnimationStyle? animationStyle, PaymentSheetAppearance? appearance, AddressDetails? defaultValues, AddressSheetAdditionalFields? additionalFields, List<String>? allowedCountries, List<String>? autocompleteCountries, String? primaryButtonTitle, String? sheetTitle, String? googlePlacesApiKey
+ bool visible, AddressSheetPresentationStyle? presentationStyle, AddressSheetAnimationStyle? animationStyle, PaymentSheetAppearance? appearance, AddressDetails? defaultValues, AddressSheetAdditionalFields? additionalFields, List<String>? allowedCountries, List<String>? autocompleteCountries, String? primaryButtonTitle, String? sheetTitle,@Deprecated('Has no effect. Address autocomplete works without a Google Places API key.') String? googlePlacesApiKey
 });
 
 

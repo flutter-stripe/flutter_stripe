@@ -1,3 +1,17 @@
+## 17.0.0
+
+**Breaking changes**
+- #2524 Android: the minimum supported Android version is now 7.0 (API level 24), and your app must compile against Android API level 37 or higher. Flutter's default `compileSdkVersion` is still 36, so most apps need to set `compileSdk 37` in `android/app/build.gradle`. Building now also requires Android Gradle plugin 9.1.1 or higher with Gradle 9.3.1 or higher.
+- #2524 The native SDKs moved to newer Stripe API versions, so some raw response fields and error codes changed — on iOS, failed bank redirect and Klarna payments now report more specific error codes. Your server can keep using its own API version.
+- #2524 Android: `AddressSheetParams.googlePlacesApiKey` is deprecated and no longer has any effect, because stripe-android 24.0.0 removed it. Address autocomplete now works without a Google Places API key, which also means it is always enabled — previously it was disabled unless you supplied a key.
+
+**Features**
+- #2524 Upgrade the native SDKs to their new majors: stripe-android 23.26.0 to [24.3.0](https://github.com/stripe/stripe-android/releases/tag/24.3.0) and stripe-ios 26.16.1 to [27.2.0](https://github.com/stripe/stripe-ios/releases/tag/27.2.0).
+
+**Fixes**
+- #2524 iOS: a default billing address is no longer dropped entirely when any of its fields is null. Partial addresses are now passed through, matching Android.
+- #2524 `BillingDetails.toJson` now serializes `address` as a map, so billing details that carry an address can be sent over a platform channel — `EmbeddedPaymentElement` passes its configuration as platform view creation params, which previously failed to encode.
+
 ## 16.0.0
 
 **Breaking changes**

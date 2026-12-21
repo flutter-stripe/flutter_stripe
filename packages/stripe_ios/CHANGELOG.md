@@ -1,3 +1,14 @@
+## 17.0.0
+
+**Breaking changes**
+- #2524 The native SDKs moved to newer Stripe API versions, so some raw response fields and error codes changed — on iOS, failed bank redirect and Klarna payments now report more specific error codes. Your server can keep using its own API version.
+
+**Features**
+- #2524 Upgrade stripe-ios from 26.16.1 to [27.2.0](https://github.com/stripe/stripe-ios/releases/tag/27.2.0).
+
+**Fixes**
+- #2524 iOS: a default billing address is no longer dropped entirely when any of its fields is null. Partial addresses are now passed through, matching Android.
+
 ## 16.0.0
 
 **Breaking changes**

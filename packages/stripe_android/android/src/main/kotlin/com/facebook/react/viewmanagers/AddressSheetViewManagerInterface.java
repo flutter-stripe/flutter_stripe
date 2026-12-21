@@ -28,5 +28,4 @@ public interface AddressSheetViewManagerInterface<T extends View> extends ViewMa
   void setAutocompleteCountries(T view, @Nullable ReadableArray value);
   void setPrimaryButtonTitle(T view, @Nullable String value);
   void setSheetTitle(T view, @Nullable String value);
-  void setGooglePlacesApiKey(T view, @Nullable String value);
 }

@@ -1,3 +1,13 @@
+## 17.0.0
+
+**Breaking changes**
+- #2524 Android: the minimum supported Android version is now 7.0 (API level 24), and your app must compile against Android API level 37 or higher. Flutter's default `compileSdkVersion` is still 36, so most apps need to set `compileSdk 37` in `android/app/build.gradle`. Building now also requires Android Gradle plugin 9.1.1 or higher with Gradle 9.3.1 or higher.
+- #2524 The native SDKs moved to newer Stripe API versions, so some raw response fields and error codes changed. Your server can keep using its own API version.
+- #2524 `AddressSheetParams.googlePlacesApiKey` is deprecated and no longer has any effect, because stripe-android 24.0.0 removed it. Address autocomplete now works without a Google Places API key, which also means it is always enabled — previously it was disabled unless you supplied a key.
+
+**Features**
+- #2524 Upgrade stripe-android from 23.26.0 to [24.3.0](https://github.com/stripe/stripe-android/releases/tag/24.3.0).
+
 ## 16.0.0
 
 **Features**
