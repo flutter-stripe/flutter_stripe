@@ -11,6 +11,8 @@
 **Fixes**
 - #2524 iOS: a default billing address is no longer dropped entirely when any of its fields is null. Partial addresses are now passed through, matching Android.
 - #2524 `BillingDetails.toJson` now serializes `address` as a map, so billing details that carry an address can be sent over a platform channel — `EmbeddedPaymentElement` passes its configuration as platform view creation params, which previously failed to encode.
+- #2521 Add `onBehalfOf` to the payment sheet.
+
 
 ## 16.0.0
 
