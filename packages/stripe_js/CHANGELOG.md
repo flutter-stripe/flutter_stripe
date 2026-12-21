@@ -1,4 +1,5 @@
-## 10.0.0
+## 11.0.0
+- Sync with latest updates on Stripe interface
 
 ## 10.0.0
 - Bug fixes
