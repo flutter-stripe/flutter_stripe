@@ -166,6 +166,10 @@ abstract class IntentConfiguration with _$IntentConfiguration {
     /// See https://stripe.com/docs/payments/multiple-payment-method-configs
     String? paymentMethodConfigurationId,
 
+    /// The account (if any) for which the funds of the intent are intended.
+    /// See https://stripe.com/docs/api/payment_intents/object#payment_intent_object-on_behalf_of
+    String? onBehalfOf,
+
     /// Called when the customer confirms payment. Your implementation should create
     /// a payment intent or setupintent on your server and call the intent creation callback with its client secret or an error if one occurred.
     @JsonKey(includeFromJson: false, includeToJson: false)

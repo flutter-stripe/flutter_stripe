@@ -147,6 +147,7 @@ _IntentConfiguration _$IntentConfigurationFromJson(Map<String, dynamic> json) =>
           .toList(),
       paymentMethodConfigurationId:
           json['paymentMethodConfigurationId'] as String?,
+      onBehalfOf: json['onBehalfOf'] as String?,
     );
 
 Map<String, dynamic> _$IntentConfigurationToJson(
@@ -155,6 +156,7 @@ Map<String, dynamic> _$IntentConfigurationToJson(
   'mode': instance.mode.toJson(),
   'paymentMethodTypes': instance.paymentMethodTypes,
   'paymentMethodConfigurationId': instance.paymentMethodConfigurationId,
+  'onBehalfOf': instance.onBehalfOf,
 };
 
 _PaymentMode _$PaymentModeFromJson(Map<String, dynamic> json) => _PaymentMode(
