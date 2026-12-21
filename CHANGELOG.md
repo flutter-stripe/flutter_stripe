@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
+ - [`stripe_platform_interface` - `v17.0.0`](#stripe_platform_interface---v1700)
+
+---
+
+#### `stripe_platform_interface` - `v17.0.0`
+
+ - **FEAT**: add onBehalfOf to IntentConfiguration (#2523).
+
+
 ## 2026-12-09
 
 ### Changes
