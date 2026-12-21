@@ -15,6 +15,25 @@ Packages with breaking changes:
 
 Packages with other changes:
 
+ - [`flutter_stripe` - `v17.0.0`](#flutter_stripe---v1700)
+
+---
+
+#### `flutter_stripe` - `v17.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
  - [`stripe_ios` - `v17.0.0`](#stripe_ios---v1700)
 
 ---
