@@ -15,6 +15,25 @@ Packages with breaking changes:
 
 Packages with other changes:
 
+ - [`stripe_ios` - `v17.0.0`](#stripe_ios---v1700)
+
+---
+
+#### `stripe_ios` - `v17.0.0`
+
+
+## 2026-12-21
+
+### Changes
+
+---
+
+Packages with breaking changes:
+
+ - There are no breaking changes in this release.
+
+Packages with other changes:
+
  - [`stripe_android` - `v17.0.0`](#stripe_android---v1700)
 
 ---
