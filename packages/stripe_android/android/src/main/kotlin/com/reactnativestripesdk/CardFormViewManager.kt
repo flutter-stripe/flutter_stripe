@@ -107,7 +107,7 @@ class CardFormViewManager :
     super.onDropViewInstance(view)
 
     val stripeSdkModule: StripeSdkModule? =
-      reactContextRef?.getNativeModule(StripeSdkModule::class.java)
+      runCatching { reactContextRef?.getNativeModule(StripeSdkModule::class.java) }.getOrNull()
     stripeSdkModule?.cardFormView = null
     reactContextRef = null
   }
